@@ -1,9 +1,12 @@
 @import 'tailwindcss';
 @import "tw-animate-css";
 @import "shadcn-svelte/tailwind.css";
-@import "@fontsource-variable/inter";
 
 @custom-variant dark (&:is(.dark *));
+
+* {
+	font-family: "Golos Text", sans-serif;
+}
 
 :root {
 	--background: oklch(1 0 0);

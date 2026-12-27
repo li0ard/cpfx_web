@@ -1,6 +1,13 @@
 {
-	"files.associations": {
-		"*.css": "tailwindcss"
-	},
-	"js/ts.experimental.useTsgo": false
+    "js/ts.experimental.useTsgo": false,
+    "files.associations": {
+        "*.css": "tailwindcss"
+    },
+    "files.watcherExclude": {
+        "**/.git/objects/**": true,
+        "**/node_modules/**": true,
+        "**/.svelte-kit/**": true,
+        "**/build/**": true,
+        "**/dist/**": true
+    }
 }

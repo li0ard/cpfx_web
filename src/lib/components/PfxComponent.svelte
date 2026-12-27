@@ -1,12 +1,11 @@
 <script lang="ts">
-    import { KeyRound } from "@lucide/svelte";
+    import KeyRound from "@lucide/svelte/icons/key-round";
     import { Button } from "$lib/components/ui/button";
     import { Input } from "$lib/components/ui/input";
     import { Label } from "$lib/components/ui/label";
     import { proceed_pfx, encodePrivateKeyToPem } from "@li0ard/cpfx";
 
-    let files = $state<FileList>();
-    let password = $state("");
+    let files = $state<FileList>(), password = $state("");
 
     const onReadFile = () => {
         if(!files) {
@@ -22,8 +21,8 @@
 
         const reader = new FileReader();
         reader.onerror = () => alert('Ошибка при чтении файла');
-        reader.onload = async (e) => {
-            const pfxContent = new Uint8Array((e.target as FileReader).result as ArrayBuffer);
+        reader.onload = async (e: ProgressEvent<FileReader>) => {
+            const pfxContent = new Uint8Array(e.target!.result as ArrayBuffer);
             try {
                 const result = await proceed_pfx(pfxContent, password);
                 const url = URL.createObjectURL(new Blob([encodePrivateKeyToPem(result)], { type: 'text/plain' }));

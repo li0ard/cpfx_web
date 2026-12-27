@@ -1,6 +1,6 @@
 <script lang="ts">
     import { Alert, AlertDescription, AlertTitle } from "$lib/components/ui/alert";
-    import { CircleAlert } from "@lucide/svelte";
+    import CircleAlert from "@lucide/svelte/icons/circle-alert";
 </script>
 <div class="mt-5 w-103.5 max-sm:w-full max-sm:p-3 max-w-187.5 text-sm font-light">
     <Alert>

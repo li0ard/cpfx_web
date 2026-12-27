@@ -1,12 +1,12 @@
 <script lang="ts">
-    import { KeyRound } from "@lucide/svelte";
+    import KeyRound from "@lucide/svelte/icons/key-round";
     import { Button } from "$lib/components/ui/button";
     import { Input } from "$lib/components/ui/input";
     import { Label } from "$lib/components/ui/label";
     import { proceed_cryptopro, encodePrivateKeyToPem } from "@li0ard/cpfx";
 
-    let files = $state<FileList>();
-    let password = $state("");
+    let files = $state<FileList>(),
+        password = $state("");
 
     const onReadFile = async () => {
         let containerFiles: Record<string, Uint8Array | null> = {
